@@ -1,0 +1,13 @@
+README.md
+requirements.txt
+.env.example
+.gitignore
+LICENSE
+app/__init__.py
+app/main.py
+app/plugins/__init__.py
+app/plugins/text_stats.py
+app/plugins/task_plan.py
+app/static/index.html
+tests/test_plugins.py
+.github/workflows/tests.yml
