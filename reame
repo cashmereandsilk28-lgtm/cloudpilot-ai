@@ -1,0 +1,20 @@
+cloudpilot-ai/
+├── README.md
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── LICENSE
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── plugins/
+│   │   ├── __init__.py
+│   │   ├── text_stats.py
+│   │   └── task_plan.py
+│   └── static/
+│       └── index.html
+├── tests/
+│   └── test_plugins.py
+└── .github/
+    └── workflows/
+        └── tests.yml
