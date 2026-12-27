@@ -1,0 +1,17 @@
+name: Plugin Autopilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: imMamdouhaboammar/chatgpt-codex-plugin-autopilot@v2.2.0
+        with:
+          path: .
+          action: analyze
