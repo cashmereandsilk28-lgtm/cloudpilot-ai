@@ -1,0 +1,63 @@
+# CloudPilot AI
+
+CloudPilot AI is an open-source starter project for modular workflow automation. It includes a FastAPI backend, a simple browser dashboard, and an extensible plugin system.
+
+## Project status
+
+This is an early, locally runnable prototype. It demonstrates plugin registration and execution; it is not yet a hosted cloud platform. Authentication, persistent storage, external AI-provider integrations, and production deployment are future work.
+
+## Features
+
+- FastAPI backend with automatic API documentation
+- Simple browser dashboard
+- Plugin registry and two example plugins
+- Input validation and error handling
+- Pytest tests
+
+## Quick start
+
+Requires Python 3.10+.
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+Open http://127.0.0.1:8000. API docs: http://127.0.0.1:8000/docs.
+
+## API
+
+- `GET /api/plugins` — list available plugins
+- `POST /api/plugins/{plugin_name}/run` — run a plugin with a JSON payload
+
+Example:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/plugins/text_stats/run \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"CloudPilot makes workflows easier."}'
+```
+
+## Add a plugin
+
+Create a module in `app/plugins/` with a `run(payload: dict) -> dict` function, then register it in `app/plugins/__init__.py`. Validate inputs and never hard-code secrets.
+
+## Tests
+
+```bash
+pytest
+```
+
+## Roadmap
+
+- Optional external AI-provider integrations
+- Persistent workflow history
+- Authentication and user workspaces
+- Deployment configuration and monitoring
+
+## License
+
+MIT. See [LICENSE](LICENSE).
